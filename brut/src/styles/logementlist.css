@@ -1,0 +1,94 @@
+.crud-container {
+  max-width: 950px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 64, 128, 0.15);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.crud-title {
+  text-align: center;
+  color: #004080;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.crud-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.crud-form input {
+  flex: 1 1 30%;
+  padding: 8px;
+  border: 1px solid #c9d6e3;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.crud-form input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.btn-submit {
+  flex: 1 1 100%;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-submit:hover {
+  background: #0056b3;
+}
+
+.crud-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.crud-table th,
+.crud-table td {
+  border: 1px solid #e2e6ea;
+  padding: 10px;
+  text-align: center;
+}
+
+.crud-table th {
+  background: #004080;
+  color: white;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.btn-edit:hover {
+  transform: scale(1.2);
+  color: #007bff;
+}
+
+.btn-delete:hover {
+  transform: scale(1.2);
+  color: #d11a2a;
+}
+
