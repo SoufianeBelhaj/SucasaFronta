@@ -1,0 +1,65 @@
+.addlocation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: linear-gradient(135deg, #f7faff, #f0f6ff);
+  padding: 20px;
+}
+
+.addlocation-card {
+  background: white;
+  padding: 35px 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.addlocation-card h2 {
+  color: #0077ff;
+  margin-bottom: 20px;
+}
+
+.addlocation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.addlocation-form input,
+.addlocation-form textarea {
+  padding: 10px;
+  border: 1px solid #d1d9e6;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.addlocation-form input:focus,
+.addlocation-form textarea:focus {
+  border-color: #0077ff;
+}
+
+.addlocation-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.addlocation-btn {
+  background-color: #0077ff;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.addlocation-btn:hover {
+  background-color: #005fcc;
+}
+
