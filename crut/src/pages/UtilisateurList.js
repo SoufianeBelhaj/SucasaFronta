@@ -173,8 +173,8 @@ const UtilisateurList = () => {
                 <td>{user.numUser}</td>
                 <td>{user.typeUser}</td>
                 <td className="action-buttons">
-                  <button onClick={() => handleEdit(user)}>✏️</button>
-                  <button onClick={() => handleDelete(user.identifiant)}>🗑️</button>
+                  <button onClick={() => handleEdit(user)}>Modifier</button>
+                  <button onClick={() => handleDelete(user.identifiant)}>Supprimer</button>
                 </td>
               </tr>
             ))

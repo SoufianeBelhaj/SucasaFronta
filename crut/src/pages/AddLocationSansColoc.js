@@ -1,120 +1,103 @@
 import React, { useState } from "react";
+import axios from "axios";
 import "../styles/addLocation.css";
 
 function AddLocationSansColoc() {
   const [formData, setFormData] = useState({
-    title: "",
-    location: "",
-    price: "",
-    description: "",
-    mainImage: "",
-    rooms: "",
-    bathroomImage: "",
-    showerImage: "",
-    type: "sans-coloc",
+    prixResvLogement: "",
+    nomBailleur: "",
+    surfaceDeLogement: "",
+    nombreDeChambres: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({...formData, [e.target.name]: e.target.value});
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("New Location Sans Coloc:", formData);
-    setSubmitted(true);
-    setFormData({
-      title: "",
-      location: "",
-      price: "",
-      description: "",
-      mainImage: "",
-      rooms: "",
-      bathroomImage: "",
-      showerImage: "",
-      type: "sans-coloc",
-    });
+
+    try {
+      console.log("Envoi de la location sans coloc :", formData);
+
+      await axios.post("http://localhost:8080/locations-sans-coloc", formData);
+
+      setSubmitted(true);
+
+      // Réinitialiser le formulaire
+      setFormData({
+        prixResvLogement: "",
+        nomBailleur: "",
+        surfaceDeLogement: "",
+        nombreDeChambres: "",
+      });
+
+      // Masquer le message après 3 secondes
+      setTimeout(() => setSubmitted(false), 3000);
+    } catch (error) {
+      console.error("Erreur lors de l'ajout de la location :", error);
+      alert("Erreur lors de l'ajout de la location");
+    }
   };
 
   return (
     <div className="addlocation-container">
       <div className="addlocation-card">
-        <h2>Ajouter un logement sans colocation</h2>
-        {submitted && <p style={{ color: "green" }}>Le logement a été ajouté !</p>}
+        <h2>Ajouter une location sans colocation</h2>
+
+        {submitted && (
+          <p style={{ color: "green" }}>La location a été ajoutée avec succès !</p>
+        )}
 
         <form className="addlocation-form" onSubmit={handleSubmit}>
           <input
-            type="text"
-            name="title"
-            placeholder="Titre du logement"
-            value={formData.title}
+            type="number"
+            name="prixResvLogement"
+            placeholder="Prix de réservation (€)"
+            value={formData.prixResvLogement}
             onChange={handleChange}
             required
+            min="0"
+            step="0.01"
           />
 
           <input
             type="text"
-            name="location"
-            placeholder="Localisation"
-            value={formData.location}
+            name="nomBailleur"
+            placeholder="Nom du bailleur"
+            value={formData.nomBailleur}
             onChange={handleChange}
             required
           />
 
           <input
             type="number"
-            name="price"
-            placeholder="Prix €/nuit"
-            value={formData.price}
+            name="surfaceDeLogement"
+            placeholder="Surface (m²)"
+            value={formData.surfaceDeLogement}
             onChange={handleChange}
             required
+            min="0"
+            step="0.01"
           />
 
           <input
             type="number"
-            name="rooms"
+            name="nombreDeChambres"
             placeholder="Nombre de chambres"
-            value={formData.rooms}
+            value={formData.nombreDeChambres}
             onChange={handleChange}
             required
-          />
-
-          <input
-            type="text"
-            name="mainImage"
-            placeholder="URL image principale"
-            value={formData.mainImage}
-            onChange={handleChange}
-            required
-          />
-
-          <input
-            type="text"
-            name="bathroomImage"
-            placeholder="URL image salle de bain"
-            value={formData.bathroomImage}
-            onChange={handleChange}
-          />
-
-          <input
-            type="text"
-            name="showerImage"
-            placeholder="URL image douche"
-            value={formData.showerImage}
-            onChange={handleChange}
-          />
-
-          <textarea
-            name="description"
-            placeholder="Description"
-            value={formData.description}
-            onChange={handleChange}
-            required
+            min="0"
           />
 
           <button type="submit" className="addlocation-btn">
-            Ajouter le logement
+            Ajouter la location
           </button>
         </form>
       </div>
@@ -123,4 +106,3 @@ function AddLocationSansColoc() {
 }
 
 export default AddLocationSansColoc;
-

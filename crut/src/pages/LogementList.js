@@ -133,14 +133,14 @@ const LogementList = () => {
                 <td>{local.nomDeLoueur}</td>
                 <td>{local.utilisateur ? local.utilisateur.nomUser : "—"}</td>
                 <td className="action-buttons">
-                  <button className="btn-edit" onClick={() => handleEdit(local)}>
-                    ✏️
+                  <button  onClick={() => handleEdit(local)}>
+                    Modifier
                   </button>
                   <button
-                    className="btn-delete"
+                    
                     onClick={() => handleDelete(local.identifiant)}
                   >
-                    🗑️
+                    Supprimer
                   </button>
                 </td>
               </tr>

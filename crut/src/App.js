@@ -9,13 +9,15 @@ import AddLocation from "./pages/AddLocation";
 import Booking from "./pages/Booking";
 import Footer from "./components/Footer";
 import AddLocationChoice from "./pages/AddLocationChoice";
-import AddLocationColoc from "./pages/AddLocationColoc";
+import AddLocationFamille from "./pages/AddLocationFamille";
 import AddLocationSansColoc from "./pages/AddLocationSansColoc";
 import UserManagement from "./pages/UserManagement";
 import LocalManagement from "./pages/LocalManagement";
 import UtilisateurList from "./pages/UtilisateurList";
 import LogementList from "./pages/LogementList";
-
+import RegisterBailleur from "./pages/RegisterBailleur";
+import RegisterLocataire from "./pages/RegisterLocataire";
+import BailleurPage from "./pages/BailleurPage";
 
 function App() {
   return (
@@ -30,14 +32,18 @@ function App() {
 <Route path="/login" element={<Login />} />
 <Route path="/register" element={<Register />} />
 <Route path="/add-location" element={<AddLocationChoice />} />
-<Route path="/add-location-coloc" element={<AddLocationColoc />} />
+<Route path="/add-location-famille" element={<AddLocationFamille />} />
 <Route path="/add-location-sans-coloc" element={<AddLocationSansColoc />} />
 	  
 <Route path="/list-location" element={<LogementList />} />
 <Route path="/list-user" element={<UtilisateurList />} />
 <Route path="/users" element={<UserManagement />} />
+        <Route path="/bailleur" element={<BailleurPage />} />
 
 <Route path="/locals" element={<LocalManagement />} />
+
+        <Route path="/register-bailleur" element={<RegisterBailleur />} />
+        <Route path="/register-locataire" element={<RegisterLocataire />} />
 
         </Routes>
       </div>

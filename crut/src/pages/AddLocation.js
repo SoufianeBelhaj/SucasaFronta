@@ -40,8 +40,8 @@ function AddLocation() {
           <label>
             Type de logement :
             <select name="type" value={formData.type} onChange={handleChange} required>
-              <option value="sans-coloc">Sans colocation</option>
-              <option value="coloc">Avec colocation</option>
+              <option value="sans-coloc">Location Sans coloc</option>
+              <option value="coloc">Location Avec Famille</option>
             </select>
           </label>
 

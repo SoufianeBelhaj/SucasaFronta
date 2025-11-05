@@ -13,15 +13,15 @@ function AddLocationChoice() {
         <div style={{ display: "flex", justifyContent: "space-around", marginTop: "30px" }}>
           <button
             className="addlocation-btn"
-            onClick={() => navigate("/add-location-coloc")}
+            onClick={() => navigate("/add-location-famille")}
           >
-            Avec colocation
+            Location Avec Famille
           </button>
           <button
             className="addlocation-btn"
             onClick={() => navigate("/add-location-sans-coloc")}
           >
-            Sans colocation
+	   Location Sans Coloc
           </button>
         </div>
       </div>
