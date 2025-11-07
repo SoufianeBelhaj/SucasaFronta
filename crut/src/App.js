@@ -1,4 +1,5 @@
 import React from "react";
+import TouristGuideSection from './components/TouristGuideSection';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -20,36 +21,36 @@ import RegisterLocataire from "./pages/RegisterLocataire";
 import BailleurPage from "./pages/BailleurPage";
 
 function App() {
-  return (
-    <Router>
-      <Navbar />
-      <div className="content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/listing/:id" element={<Listing />} />
-          <Route path="/booking/:id" element={<Booking />} />
+    return (
+        <Router>
+            <Navbar />
+            <div className="content">
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/listing/:id" element={<Listing />} />
+                    <Route path="/booking/:id" element={<Booking />} />
 
-<Route path="/login" element={<Login />} />
-<Route path="/register" element={<Register />} />
-<Route path="/add-location" element={<AddLocationChoice />} />
-<Route path="/add-location-famille" element={<AddLocationFamille />} />
-<Route path="/add-location-sans-coloc" element={<AddLocationSansColoc />} />
-	  
-<Route path="/list-location" element={<LogementList />} />
-<Route path="/list-user" element={<UtilisateurList />} />
-<Route path="/users" element={<UserManagement />} />
-        <Route path="/bailleur" element={<BailleurPage />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
+                    <Route path="/add-location" element={<AddLocationChoice />} />
+                    <Route path="/add-location-famille" element={<AddLocationFamille />} />
+                    <Route path="/add-location-sans-coloc" element={<AddLocationSansColoc />} />
 
-<Route path="/locals" element={<LocalManagement />} />
+                    <Route path="/list-location" element={<LogementList />} />
+                    <Route path="/list-user" element={<UtilisateurList />} />
+                    <Route path="/users" element={<UserManagement />} />
+                    <Route path="/bailleur" element={<BailleurPage />} />
 
-        <Route path="/register-bailleur" element={<RegisterBailleur />} />
-        <Route path="/register-locataire" element={<RegisterLocataire />} />
+                    <Route path="/locals" element={<LocalManagement />} />
 
-        </Routes>
-      </div>
-      <Footer />
-    </Router>
-  );
+                    <Route path="/register-bailleur" element={<RegisterBailleur />} />
+                    <Route path="/register-locataire" element={<RegisterLocataire />} />
+
+                </Routes>
+            </div>
+            <Footer />
+        </Router>
+    );
 }
 
 export default App;
