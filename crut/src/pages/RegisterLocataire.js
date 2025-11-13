@@ -4,9 +4,9 @@ import "../styles/auth.css";
 
 function RegisterLocataire() {
   const [formData, setFormData] = useState({
-    nomLocataire: "",
-    prenomLocataire: "",
-    numTelephone: "",
+    nom_bailleur: "",
+    prenom_bailleur: "",
+    num_telephone: "",
     email: "",
     password: "",
   });
@@ -20,8 +20,15 @@ function RegisterLocataire() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // 👇 important: send typeUtilisateur: { id_type: 2 } for Locataire
+    const payload = {
+      ...formData,
+      typeUtilisateur: { id_type: 2 },
+    };
+
     try {
-      await axios.post("http://localhost:8080/locataires", formData);
+      await axios.post("http://localhost:8080/api/utilisateur", payload);
       setSubmitted(true);
       setError("");
     } catch (err) {
@@ -48,25 +55,25 @@ function RegisterLocataire() {
         <form className="auth-form" onSubmit={handleSubmit}>
           <input
             type="text"
-            name="nomLocataire"
+            name="nom_bailleur"
             placeholder="Nom"
-            value={formData.nomLocataire}
+            value={formData.nom_bailleur}
             onChange={handleChange}
             required
           />
           <input
             type="text"
-            name="prenomLocataire"
+            name="prenom_bailleur"
             placeholder="Prénom"
-            value={formData.prenomLocataire}
+            value={formData.prenom_bailleur}
             onChange={handleChange}
             required
           />
           <input
             type="text"
-            name="numTelephone"
+            name="num_telephone"
             placeholder="Téléphone"
-            value={formData.numTelephone}
+            value={formData.num_telephone}
             onChange={handleChange}
             required
           />
@@ -86,9 +93,11 @@ function RegisterLocataire() {
             onChange={handleChange}
             required
           />
+
           <button type="submit" className="auth-btn">
             S'inscrire
           </button>
+
           {error && <p className="error-message">{error}</p>}
         </form>
       </div>

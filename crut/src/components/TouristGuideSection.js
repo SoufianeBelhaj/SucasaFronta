@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Star, Clock, Users, Heart, MapPin, Car, Calendar } from 'lucide-react';
 
 // Composant principal
-function TouristGuidesSection() {
+function TouristGuideSection() {
     const [guides, setGuides] = useState([
         {
             id_Guide_touristique: 1,
@@ -245,4 +245,4 @@ function TouristGuidesSection() {
     );
 }
 
-export default TouristGuidesSection;
+export default TouristGuideSection;

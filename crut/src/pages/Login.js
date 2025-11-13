@@ -31,7 +31,7 @@ function Login() {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2>Connexion - Bailleur</h2>
+        <h2>Connexion </h2>
         <form onSubmit={handleSubmit} className="auth-form">
           <input
             type="email"

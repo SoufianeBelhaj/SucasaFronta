@@ -4,9 +4,9 @@ import "../styles/auth.css";
 
 function RegisterBailleur() {
   const [formData, setFormData] = useState({
-    nomBailleur: "",
-    prenomBailleur: "",
-    numTelephone: "",
+    nom_bailleur: "",
+    prenom_bailleur: "",
+    num_telephone: "",
     email: "",
     password: "",
   });
@@ -20,8 +20,15 @@ function RegisterBailleur() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // 👇 Send TypeUtilisateur = 1 (Bailleur)
+    const payload = {
+      ...formData,
+      typeUtilisateur: { id_type: 1 },
+    };
+
     try {
-      await axios.post("http://localhost:8080/bailleurs", formData);
+      await axios.post("http://localhost:8080/api/utilisateur", payload);
       setSubmitted(true);
       setError("");
     } catch (err) {
@@ -48,28 +55,31 @@ function RegisterBailleur() {
         <form className="auth-form" onSubmit={handleSubmit}>
           <input
             type="text"
-            name="nomBailleur"
+            name="nom_bailleur"
             placeholder="Nom"
-            value={formData.nomBailleur}
+            value={formData.nom_bailleur}
             onChange={handleChange}
             required
           />
+
           <input
             type="text"
-            name="prenomBailleur"
+            name="prenom_bailleur"
             placeholder="Prénom"
-            value={formData.prenomBailleur}
+            value={formData.prenom_bailleur}
             onChange={handleChange}
             required
           />
+
           <input
             type="text"
-            name="numTelephone"
+            name="num_telephone"
             placeholder="Numéro de téléphone"
-            value={formData.numTelephone}
+            value={formData.num_telephone}
             onChange={handleChange}
             required
           />
+
           <input
             type="email"
             name="email"
@@ -78,6 +88,7 @@ function RegisterBailleur() {
             onChange={handleChange}
             required
           />
+
           <input
             type="password"
             name="password"
@@ -86,9 +97,11 @@ function RegisterBailleur() {
             onChange={handleChange}
             required
           />
+
           <button type="submit" className="auth-btn">
             S'inscrire
           </button>
+
           {error && <p className="error-message">{error}</p>}
         </form>
       </div>

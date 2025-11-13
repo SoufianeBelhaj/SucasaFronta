@@ -1,7 +1,7 @@
 import React from "react";
 import TouristGuideSection from './components/TouristGuideSection';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
+
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -19,11 +19,13 @@ import LogementList from "./pages/LogementList";
 import RegisterBailleur from "./pages/RegisterBailleur";
 import RegisterLocataire from "./pages/RegisterLocataire";
 import BailleurPage from "./pages/BailleurPage";
+import SessionBailleur from "./pages/SessionBailleur";
+import SessionLocataire from "./pages/SessionLocataire";
 
 function App() {
     return (
         <Router>
-            <Navbar />
+           
             <div className="content">
                 <Routes>
                     <Route path="/" element={<Home />} />
@@ -45,6 +47,10 @@ function App() {
 
                     <Route path="/register-bailleur" element={<RegisterBailleur />} />
                     <Route path="/register-locataire" element={<RegisterLocataire />} />
+                           
+                           <Route path="/session-bailleur" element={<SessionBailleur />} />
+                           
+                           <Route path="/session-locataire" element={<SessionLocataire />} />
 
                 </Routes>
             </div>
