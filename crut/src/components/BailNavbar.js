@@ -10,11 +10,11 @@
 	      <div className="nav-links">
 	      
 	      
-	      	<Link to="/bailpage">Acceuil</Link>
+	      	<Link to="/login">Acceuil</Link>
 	      
-	      	<Link to="/bailresvs">Mes Réservations</Link>
+	      	<Link to="/login">Mes Réservations</Link>
 	      
-	      	<Link to="/baillogs">Mes Logements</Link>
+	      	<Link to="/login">Mes Logements</Link>
 	      
 	      	<Link to="/login">Déconnexion</Link>
 
