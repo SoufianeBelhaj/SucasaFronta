@@ -2,15 +2,15 @@
 	import { Link } from "react-router-dom";
 	import "../styles/navbar.css";
 	
-	function Navbar() {
+	function LocNavbar() {
 	  return (
 	    <nav className="navbar">
 	      <h2>SuCasa</h2>
 	      <div className="nav-links">
 
-		      	<Link to="/">Acceuil</Link>
+		 <Link to="/locpage">Acceuil</Link>
 	      
-	      	<Link to="/login">Mes Réservations</Link>
+	      	<Link to="/locresvs">Mes Réservations</Link>
 	      
 	      
 	      	<Link to="/login">Déconnexion</Link>
@@ -20,4 +20,4 @@
 	  );
 	}
 	
-	export default Navbar;
+	export default LocNavbar;
