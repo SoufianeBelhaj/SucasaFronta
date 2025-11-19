@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import listings from "../data/listings";
 import axios from "axios";
-import "../styles/Booking.css";
+import "../styles/booking.css";
 
 function Booking() {
   const { id } = useParams();

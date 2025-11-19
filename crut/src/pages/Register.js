@@ -6,7 +6,7 @@ function Register() {
   const navigate = useNavigate();
 
   const handleChoice = (type) => {
-    navigate(`/${type}-regs`);
+    navigate(`/${type}-reg`);
   };
 
   return (

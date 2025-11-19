@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
-import listingsData from "../data/listings";
-import "../styles/home.css";
-import LocataireNavbar from "../components/LocataireNavbar";
-import SearchBar from "../components/SearchBar";
+import listingsData from "../../data/listings";
+import "../../styles/home.css";
+import LocataireNavbar from "../../components/LocataireNavbar";
+import SearchBar from "../../components/SearchBar";
 
 function LocataireSession() {
     const [mesReservations, setMesReservations] = useState([]);

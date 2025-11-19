@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import listingsData from "../data/listings";
-import "../styles/home.css"; // même style que Home
-import BailleurNavbar from "../components/BailleurNavbar";
+import listingsData from "../../data/listings";
+import "../../styles/home.css"; // même style que Home
+import BailleurNavbar from "../../components/BailleurNavbar";
 
 function BailleurSession() {
     const [bailleurListings, setBailleurListings] = useState([]);

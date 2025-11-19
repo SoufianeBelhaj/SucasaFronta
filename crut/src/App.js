@@ -1,36 +1,41 @@
 import React from "react";
+
 import TouristGuideSection from './components/TouristGuideSection';
+
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
 import Home from "./pages/Home";
 import Login from "./pages/Login";
+
 import Register from "./pages/Register";
 import Listing from "./pages/Listing";
-import AddLocation from "./pages/AddLocation";
+
+
 import Booking from "./pages/Booking";
 import Footer from "./components/Footer";
-import AddLocationChoice from "./pages/AddLocationChoice";
-import AddLocationFamille from "./pages/AddLocationFamille";
-import AddLocationSansColoc from "./pages/AddLocationSansColoc";
-import UserManagement from "./pages/UserManagement";
-import UtilisateurList from "./pages/UtilisateurList";
 
 
 
 
-import BailleurRegister from "./pages/BailleurRegister";
-
-import BailleurSession from "./pages/BailleurSession";
-
-import BailleurLogement from "./pages/BailleurLogement";
-
-import BailleurReservation from "./pages/BailleurReservation";
 
 
-import LocataireRegister from "./pages/LocataireRegister";
 
-import LocataireSession from "./pages/LocataireSession";
 
-import LocataireReservation from "./pages/LocataireReservation";
+
+import BailleurRegister from "./pages/Bailleur/BailleurRegister";
+
+import BailleurSession from "./pages/Bailleur/BailleurSession";
+
+import BailleurLogement from "./pages/Bailleur/BailleurLogement";
+
+import BailleurReservation from "./pages/Bailleur/BailleurReservation";
+
+
+import LocataireRegister from "./pages/Locataire/LocataireRegister";
+
+import LocataireSession from "./pages/Locataire/LocataireSession";
+
+import LocataireReservation from "./pages/Locataire/LocataireReservation";
 
 
 
@@ -51,10 +56,10 @@ function App() {
 	    
                     <Route path="/loc-resvs" element={<LocataireReservation/>} />
                     
-		    <Route path="/loc-regs" element={<LocataireRegister />} />
+		    <Route path="/loc-reg" element={<LocataireRegister />} />
 
                     
-                       <Route path="/bail-regs" element={<BailleurRegister />} />
+                       <Route path="/bail-reg" element={<BailleurRegister />} />
 
                        <Route path="/bail-logs" element={<BailleurLogement />} />
 
@@ -65,13 +70,14 @@ function App() {
 
 		                    <Route path="/login" element={<Login />} />
 		
-		                    <Route path="/add-location" element={<AddLocationChoice />} />
-		                    <Route path="/add-location-famille" element={<AddLocationFamille />} />
-		                    <Route path="/add-location-sans-coloc" element={<AddLocationSansColoc />} />
+
+
+
 		
-		                    <Route path="/list-user" element={<UtilisateurList />} />
-		                    <Route path="/users" element={<UserManagement />} />
-		
+
+
+
+                            <Route path="/register" element={<Register />} />
 
 
                     
