@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "../styles/home.css"; // CSS déjà créé
-import LocNavbar from "../components/BailNavbar";
+import LocataireNavbar from "../components/LocataireNavbar";
 
-function ReservationPage() {
+function LocataireReservation() {
     const [reservations, setReservations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -31,7 +31,7 @@ function ReservationPage() {
     return (
         <div className="reservation-page">
             {/* Barre de navigation */}
-            <LocNavbar />
+            <LocataireNavbar />
 
             <h1>Liste des Réservations</h1>
             <table className="reservation-table">
@@ -68,4 +68,4 @@ function ReservationPage() {
     );
 }
 
-export default ReservationPage;
+export default LocataireReservation;

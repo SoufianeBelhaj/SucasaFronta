@@ -1,8 +1,6 @@
 import React from "react";
 import TouristGuideSection from './components/TouristGuideSection';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
-			
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -17,13 +15,19 @@ import UserManagement from "./pages/UserManagement";
 import UtilisateurList from "./pages/UtilisateurList";
 import RegisterBailleur from "./pages/RegisterBailleur";
 import RegisterLocataire from "./pages/RegisterLocataire";
-import BailleurPage from "./pages/BailleurPage";
-import SessionBailleur from "./pages/SessionBailleur";
-import SessionLocataire from "./pages/SessionLocataire";
-			import LocReservationPage from "./pages/LocReservationPage";
-			import BailLogementPage from "./pages/BailLogementPage";
-			import BailReservationPage from "./pages/BailReservationPage";
-			import LocatairePage from "./pages/LocatairePage";
+
+import BailleurSession from "./pages/BailleurSession";
+
+import BailleurLogement from "./pages/BailleurLogement";
+
+import BailleurReservation from "./pages/BailleurReservation";
+
+import LocataireSession from "./pages/LocataireSession";
+
+import LocataireReservation from "./pages/LocataireReservation";
+
+
+
 
 
 function App() {
@@ -37,16 +41,14 @@ function App() {
                     <Route path="/booking/:id" element={<Booking />} />
 	    
 			
-                    <Route path="/locpage" element={<LocatairePage/>} />
+                    <Route path="/loc-sess" element={<LocataireSession/>} />
 	    
-                    <Route path="/locresvs" element={<LocReservationPage/>} />
+                    <Route path="/loc-resvs" element={<LocataireReservation/>} />
 
-	    
-                    <Route path="/bailpage" element={<BailleurPage />} />
 
-                    <Route path="/baillogs" element={<BailLogementPage />} />
+                    <Route path="/bail-logs" element={<BailleurLogement />} />
 
-                    <Route path="/bailresvs" element={<BailReservationPage />} />
+                    <Route path="/bail-resvs" element={<BailleurReservation />} />
 
 
                     <Route path="/login" element={<Login />} />
@@ -62,9 +64,9 @@ function App() {
                     <Route path="/register-bailleur" element={<RegisterBailleur />} />
                     <Route path="/register-locataire" element={<RegisterLocataire />} />
                            
-                           <Route path="/session-bailleur" element={<SessionBailleur />} />
+                           <Route path="/session-bailleur" element={<BailleurSession />} />
                            
-                           <Route path="/session-locataire" element={<SessionLocataire />} />
+                           <Route path="/session-locataire" element={<LocataireSession />} />
 
                 </Routes>
             </div>

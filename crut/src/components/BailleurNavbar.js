@@ -2,7 +2,7 @@
 	import { Link } from "react-router-dom";
 	import "../styles/navbar.css";
 
-	function Navbar() {
+	function BailleurNavbar() {
 	  return (
 	    
 	    <nav className="navbar">
@@ -10,11 +10,11 @@
 	      <div className="nav-links">
 	      
 	      
-	      	<Link to="/login">Acceuil</Link>
+	      	<Link to="bail-sess">Acceuil</Link>
 	      
-	      	<Link to="/login">Mes Réservations</Link>
+	      	<Link to="/bail-resvs">Mes Réservations</Link>
 	      
-	      	<Link to="/login">Mes Logements</Link>
+	      	<Link to="/bail-logs">Mes Logements</Link>
 	      
 	      	<Link to="/login">Déconnexion</Link>
 
@@ -26,4 +26,4 @@
 	  );
 	}
 	
-	export default Navbar;
+	export default BailleurNavbar;
