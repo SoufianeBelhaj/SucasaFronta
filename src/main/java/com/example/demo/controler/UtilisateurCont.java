@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/utilisateurs")
+@CrossOrigin("*")
 public class UtilisateurCont {
 
     @Autowired
@@ -21,7 +22,8 @@ public class UtilisateurCont {
     }
 
     @GetMapping("/{id}")
-    public Utilisateur getUtilisateurById(@PathVariable Integer id) {
+    public Utilisateur getUtilisateurById(@PathVariable Long id) {
+
         return utilisateurRepository.findById(id).orElse(null);
     }
 
@@ -31,7 +33,7 @@ public class UtilisateurCont {
     }
 
     @PutMapping("/{id}")
-    public Utilisateur updateUtilisateur(@PathVariable Integer id, @RequestBody Utilisateur utilisateurDetails) {
+    public Utilisateur updateUtilisateur(@PathVariable Long id, @RequestBody Utilisateur utilisateurDetails) {
         return utilisateurRepository.findById(id).map(utilisateur -> {
             utilisateur.setNomUtilisateur(utilisateurDetails.getNomUtilisateur());
             utilisateur.setPrenomUtilisateur(utilisateurDetails.getPrenomUtilisateur());
@@ -44,7 +46,7 @@ public class UtilisateurCont {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUtilisateur(@PathVariable Integer id) {
+    public void deleteUtilisateur(@PathVariable Long id) {
         utilisateurRepository.deleteById(id);
     }
 }

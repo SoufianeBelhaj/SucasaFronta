@@ -6,7 +6,7 @@ function Register() {
   const navigate = useNavigate();
 
   const handleChoice = (type) => {
-    navigate(`/register-${type}`);
+    navigate(`/${type}-regs`);
   };
 
   return (
@@ -16,13 +16,13 @@ function Register() {
         <div className="auth-form">
           <button
             className="auth-btn"
-            onClick={() => handleChoice("locataire")}
+            onClick={() => handleChoice("loc")}
           >
             Locataire
           </button>
           <button
             className="auth-btn"
-            onClick={() => handleChoice("bailleur")}
+            onClick={() => handleChoice("bail")}
           >
              Bailleur
           </button>

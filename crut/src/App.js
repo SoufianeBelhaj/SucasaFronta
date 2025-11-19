@@ -3,15 +3,25 @@ import TouristGuideSection from './components/TouristGuideSection';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
+
 import Register from "./pages/Register";
+
 import Listing from "./pages/Listing";
+
 import AddLocation from "./pages/AddLocation";
+
 import Booking from "./pages/Booking";
+
 import Footer from "./components/Footer";
+
 import AddLocationChoice from "./pages/AddLocationChoice";
+
 import AddLocationFamille from "./pages/AddLocationFamille";
+
 import AddLocationSansColoc from "./pages/AddLocationSansColoc";
+
 import UserManagement from "./pages/UserManagement";
+
 import UtilisateurList from "./pages/UtilisateurList";
 
 
@@ -45,7 +55,9 @@ function App() {
                     <Route path="/" element={<Home />} />
                     <Route path="/listing/:id" element={<Listing />} />
                     <Route path="/booking/:id" element={<Booking />} />
-	    
+	   		
+	 	 <Route path="/register" element={<Register/>} />
+			
 			
                     <Route path="/loc-sess" element={<LocataireSession/>} />
 	    
