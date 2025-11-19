@@ -2,9 +2,9 @@ import React, { useState, useEffect } from "react";
 import listingsData from "../data/listings"; 
 import "../styles/home.css";
 
-import LocNavbar from "../components/LocNavbar";
+import LocataireNavbar from "../components/LocataireNavbar";
 
-function SessionLocataire() {
+function LocataireSession() {
     const [mesReservations, setMesReservations] = useState([]);
     const [locataireName, setLocataireName] = useState("Mon Nom"); // À remplacer via session/API
 
@@ -20,7 +20,7 @@ function SessionLocataire() {
 
     return (
         <>
-            <LocNavbar />
+            <LocataireNavbar />
             <div className="session-locataire-container">
                 <div className="session-header">
                     <h1>Bienvenue, {locataireName}</h1>
@@ -51,4 +51,4 @@ function SessionLocataire() {
     );
 }
 
-export default SessionLocataire;
+export default LocataireSession;

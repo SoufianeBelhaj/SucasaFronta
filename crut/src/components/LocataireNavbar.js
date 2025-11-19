@@ -8,9 +8,9 @@
 	      <h2>SuCasa</h2>
 	      <div className="nav-links">
 
-		      	<Link to="/">Acceuil</Link>
+		      	<Link to="/loc-sess">Acceuil</Link>
 	      
-	      	<Link to="/login">Mes Réservations</Link>
+	      	<Link to="/loc-resvs">Mes Réservations</Link>
 	      
 	      
 	      	<Link to="/login">Déconnexion</Link>

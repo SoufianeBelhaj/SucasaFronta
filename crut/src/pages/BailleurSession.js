@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import listingsData from "../data/listings";
 import "../styles/home.css"; // même style que Home
-import BailNavbar from "../components/BailNavbar";
+import BailleurNavbar from "../components/BailleurNavbar";
 
-function SessionBailleur() {
+function BailleurSession() {
     const [bailleurListings, setBailleurListings] = useState([]);
     const [bailleurName, setBailleurName] = useState("Mon Nom"); // à remplacer via API/session
 
@@ -12,7 +12,7 @@ useEffect(() => {
 }, []);
     return (
         <>
-            <BailNavbar />
+            <BailleurNavbar />
 
             <div className="home-container"> {/* même container que Home */}
                 <div className="home-header">
@@ -48,4 +48,4 @@ useEffect(() => {
     );
 }
 
-export default SessionBailleur;
+export default BailleurSession;
