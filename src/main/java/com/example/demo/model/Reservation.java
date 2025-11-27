@@ -1,16 +1,23 @@
 package com.example.demo.model;
 
+
 import jakarta.persistence.*;
+
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "reservation")
 public class Reservation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_reservation")
+    private Long idReservation;
 
+    @Column(name = "date_deb_resv")
     private LocalDate dateDebResv;
+
+    @Column(name = "date_fin_resv")
     private LocalDate dateFinResv;
 
     @ManyToOne
@@ -21,19 +28,52 @@ public class Reservation {
     @JoinColumn(name = "id_logement")
     private Logement logement;
 
-    // Getters et Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    // Constructors
+    public Reservation() {}
 
-    public LocalDate getDateDebResv() { return dateDebResv; }
-    public void setDateDebResv(LocalDate dateDebResv) { this.dateDebResv = dateDebResv; }
+    public Reservation(LocalDate dateDebResv, LocalDate dateFinResv) {
+        this.dateDebResv = dateDebResv;
+        this.dateFinResv = dateFinResv;
+    }
 
-    public LocalDate getDateFinResv() { return dateFinResv; }
-    public void setDateFinResv(LocalDate dateFinResv) { this.dateFinResv = dateFinResv; }
+    // Getters and Setters
+    public Long getIdReservation() {
+        return idReservation;
+    }
 
-    public Utilisateur getUtilisateur() { return utilisateur; }
-    public void setUtilisateur(Utilisateur utilisateur) { this.utilisateur = utilisateur; }
+    public void setIdReservation(Long idReservation) {
+        this.idReservation = idReservation;
+    }
 
-    public Logement getLogement() { return logement; }
-    public void setLogement(Logement logement) { this.logement = logement; }
+    public LocalDate getDateDebResv() {
+        return dateDebResv;
+    }
+
+    public void setDateDebResv(LocalDate dateDebResv) {
+        this.dateDebResv = dateDebResv;
+    }
+
+    public LocalDate getDateFinResv() {
+        return dateFinResv;
+    }
+
+    public void setDateFinResv(LocalDate dateFinResv) {
+        this.dateFinResv = dateFinResv;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
+    }
+
+    public Logement getLogement() {
+        return logement;
+    }
+
+    public void setLogement(Logement logement) {
+        this.logement = logement;
+    }
 }
