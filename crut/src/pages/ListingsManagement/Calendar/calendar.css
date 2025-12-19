@@ -1,0 +1,7 @@
+.calendar-page {
+    display: flex;
+    gap: 15px;
+    position: relative;
+    padding: 25px;
+    width: 100%;
+}

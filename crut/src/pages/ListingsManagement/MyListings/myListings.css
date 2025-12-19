@@ -1,0 +1,22 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 25px;
+    width: 100%;
+}
+
+.booking-card {
+    background-color: white;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.booking-card h4 {
+    color: #0077ff;
+    margin-bottom: 5px;
+}
+
+.booking-card p {
+    color: #555;
+}

@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "fName": "John",
+        "lName": "Maverick",
+        "email": "j.maverick@mail.com",
+        "phoneNum": "0642938435",
+        "country": "France",
+        "typeId": 1
+    },
+    {
+        "id": 2,
+        "fName": "Boubacar",
+        "lName": "Diakité",
+        "email": "b.diakite@mail.com",
+        "phoneNum": "0642934854",
+        "country": "Senegal",
+        "typeId": 1
+    }
+]

@@ -1,0 +1,17 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1250px;
+}
+
+.my-bookings-container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 15px;
+}
+
+.my-bookings-container h1 {
+    text-align: inherit;
+}

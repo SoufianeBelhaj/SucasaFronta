@@ -1,0 +1,206 @@
+.calendar-wrapper {
+    width: 100%;
+}
+
+/* Header */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* Weekdays */
+.calendar-weekdays {
+    margin-bottom: 6px;
+}
+
+.weekday {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #666;
+}
+
+/* Calendar grid */
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.calendar-cell {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    height: 60px;
+    box-shadow: 0 2px 8px #0077ff31;
+    position: relative;
+    cursor: pointer;
+    border: white solid 1px;
+    /* transition: 0.2s ease; */
+}
+
+.calendar-cell:hover {
+    /* transform: translateY(-2px); */
+    background-color: #0077ff31;
+    border: #0077ff7c solid 1px;
+}
+
+.calendar-cell.empty {
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+}
+
+/* Selected day */
+.calendar-cell.selected {
+    /* border: 2px solid #0077ff; */
+    border: #0077ff53 solid 1px;
+    background-color: #0077ff53;
+    color: white;
+}
+
+/* Day number */
+.day {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Booking badge */
+.badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #0077ff;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+}
+
+.calendar-header {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.calendar-header select {
+    padding: 6px 0px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.calendar-selectors {
+    display: flex;
+    gap: 10px;
+}
+
+.calendar-selectors select {
+    padding: 6px 0px;
+    border-radius: 6px;
+    font-size: 1.5rem;
+    background-color: #ffff;
+    border-color: #ffff;
+    cursor: pointer;
+}
+
+.calendar-scroll {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.month-block {
+    margin-bottom: 30px;
+}
+
+.month-title {
+    margin: 10px 0;
+    font-weight: 600;
+    color: #0077ff;
+}
+
+.calendar-scroll {
+    max-height: 75vh;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.month-block {
+    margin-bottom: 32px;
+}
+
+.month-title {
+    margin: 12px 0;
+    font-weight: 600;
+    color: #0077ff;
+}
+
+.calendar-wrapper {
+    position: relative;
+    /* anchor for floating button */
+}
+
+/* Floating scroll button */
+.scroll-button {
+    height: 50px;
+    width: 50px;
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    z-index: 20;
+
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: none;
+    background-color: #0077ff;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 8px 24px rgba(0, 119, 255, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scroll-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 119, 255, 0.4);
+}
+
+.scroll-button:active {
+    transform: translateY(0);
+}
+
+.calendar-scroll {
+    scroll-behavior: smooth;
+}

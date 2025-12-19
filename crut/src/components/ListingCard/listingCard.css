@@ -1,0 +1,102 @@
+.listing-card {
+    background: white;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.listing-card:hover {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    transform: scale(1.05);
+}
+
+.listing-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.listing-content {
+    padding: 14px 16px;
+}
+
+.listing-content h3 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+    color: #222;
+}
+
+.listing-content p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.listing-actions {
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid #eee;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+.icon-btn.edit {
+    color: #0077ff;
+}
+
+.icon-btn.bookings {
+    color: #28a745;
+}
+
+.icon-btn.delete {
+    color: #dc3545;
+}
+
+/* 
+.icon-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+} */
+
+.listing-card {
+    position: relative;
+    /* anchor for floating button */
+}
+
+/* Floating actions */
+.listing-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 0;
+    border-top: none;
+    background: transparent;
+}
+
+/* Optional: improve visibility on image */
+.listing-actions .icon-btn.delete {
+    width: 30px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.listing-actions .icon-btn.delete:hover {
+    background: white;
+}
