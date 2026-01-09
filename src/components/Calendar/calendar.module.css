@@ -1,0 +1,163 @@
+.calendarWrapper {
+    width: 100%;
+    position: relative;
+    background-color: white;
+    padding: 16px;
+    border-radius: 4px;
+    height: 500px;
+}
+
+/* Header */
+.calendarHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 24px;
+    gap: 10px;
+}
+
+.calendarHeader button {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* Selectors */
+.calendarSelectors {
+    display: flex;
+    gap: 10px;
+}
+
+.calendarSelectors select {
+    padding: 6px 0;
+    border-radius: 6px;
+    font-size: 1.5rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    scroll-behavior: smooth;
+}
+
+/* Weekdays */
+.calendarWeekdays {
+    margin-bottom: 6px;
+}
+
+.weekday {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #666;
+}
+
+/* Calendar grid */
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+/* Calendar cell */
+.calendarCell {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    height: 60px;
+    box-shadow: 0 2px 8px #0077ff31;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid white;
+}
+
+.calendarCell:hover {
+    background-color: #0077ff31;
+    border: 1px solid #0077ff7c;
+}
+
+.calendarCell.empty {
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+}
+
+.calendarCell.empty:hover {
+    border: none;
+}
+
+/* Selected day */
+.calendarCell.selected {
+    border: 1px solid #0077ff53;
+    background-color: #0077ff53;
+    color: white;
+}
+
+/* Day number */
+.day {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Booking badge */
+.badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #0077ff;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+}
+
+/* Scroll area */
+.calendarScroll {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 6px;
+    scroll-behavior: smooth;
+}
+
+/* Month block */
+.monthBlock {
+    margin-bottom: 32px;
+}
+
+.monthTitle {
+    margin: 12px 0;
+    font-weight: 600;
+    color: #0077ff;
+}
+
+/* Floating scroll button */
+.scrollButton {
+    height: 50px;
+    width: 50px;
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    z-index: 20;
+
+    border-radius: 999px;
+    border: none;
+    background-color: #0077ff;
+    color: white;
+    cursor: pointer;
+
+    box-shadow: 0 8px 24px rgba(0, 119, 255, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scrollButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 119, 255, 0.4);
+}
+
+.scrollButton:active {
+    transform: translateY(0);
+}

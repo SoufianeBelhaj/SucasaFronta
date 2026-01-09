@@ -1,3 +1,5 @@
+import type { Booking } from "../types/booking";
+
 export function getBookingsCountByDay(bookings: Booking[]) {
     const map: Record<string, number> = {};
 
@@ -8,7 +10,8 @@ export function getBookingsCountByDay(bookings: Booking[]) {
 
             while (current <= end) {
                 const key = current.toISOString().split("T")[0];
-                map[key] = (map[key] || 0) + 1;
+                if (key)
+                    map[key] = (map[key] || 0) + 1;
                 current.setDate(current.getDate() + 1);
             }
         }

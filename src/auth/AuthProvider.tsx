@@ -1,8 +1,13 @@
 import { userInfosQuery } from "../queries/userInfoQuery";
 import { useQuery } from "@tanstack/react-query";
 import AuthContext from "./AuthContext";
+import type { ReactNode } from "react";
 
-export default function AuthProvider({ children }) {
+interface AuthProviderProps {
+    children: ReactNode;
+}
+
+export default function AuthProvider({ children }: AuthProviderProps) {
     const { isPending, error, data: user } = useQuery(userInfosQuery());
 
     return (

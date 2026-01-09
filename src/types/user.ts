@@ -6,4 +6,5 @@ export interface User {
     email: string;
     phoneNum: string;
     country: string;
+    isVerified: boolean;
 }

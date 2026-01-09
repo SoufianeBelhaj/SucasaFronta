@@ -1,9 +1,9 @@
-import type { QueryFunctionContext } from "@tanstack/react-query";
+import type { QueryFunctionContext, QueryKey } from "@tanstack/react-query";
 import { bookingsService } from "../api/bookingsService";
 
 export const bookingInfoQuery = (bookingId: number) => ({
-    queryKey: ['bookinginfo', bookingId],
-    queryFn: async ({ queryKey }: QueryFunctionContext<['bookinginfo', number | null | undefined]>) => {
+    queryKey: ['bookings', bookingId] as const,
+    queryFn: async ({ queryKey }: QueryFunctionContext<readonly ['bookings', number]>) => {
         const [, bookingId] = queryKey;
         return bookingsService.getBooking(bookingId);
     }

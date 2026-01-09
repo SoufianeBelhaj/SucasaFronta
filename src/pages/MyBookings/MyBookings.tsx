@@ -1,4 +1,4 @@
-import Card from "../../components/Card/Card";
+import BookingCard from "../../components/BookingCard/BookingCard";
 import "./mybookings.css";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { userBookingsInfo } from "../../queries/userBookingsQuery";
@@ -30,7 +30,7 @@ const MyBookings = () => {
 
       <div className="grid">
         {!isLoading && !pending ? Array.from({ length: bookings?.length }, (_, i) => (
-          <Card
+          <BookingCard
             id={bookings[i].id}
             images={listings[i]?.image}
             title={listings[i]?.title}

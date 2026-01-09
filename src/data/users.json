@@ -6,7 +6,8 @@
         "email": "j.maverick@mail.com",
         "phoneNum": "0642938435",
         "country": "France",
-        "typeId": 1
+        "typeId": 1,
+        "isVerified": false
     },
     {
         "id": 2,
@@ -15,6 +16,7 @@
         "email": "b.diakite@mail.com",
         "phoneNum": "0642934854",
         "country": "Senegal",
-        "typeId": 1
+        "typeId": 1,
+        "isVerified": true
     }
 ]

@@ -1,8 +1,8 @@
-import "./footer.css";
+import styles from "./footer.module.css"
 
 function Footer() {
   return (
-    <footer className="footer">
+    <footer className={styles.footer}>
       <p>© {new Date().getFullYear()} SuCasa — Tous droits réservés.</p>
     </footer>
   );

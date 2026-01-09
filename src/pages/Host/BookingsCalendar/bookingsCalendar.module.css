@@ -1,0 +1,16 @@
+.calendarPage {
+    display: flex;
+    gap: 15px;
+    position: relative;
+    margin: 20px 75px;
+    padding: 25px;
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+}
+
+.separator {
+    width: 1.5px;
+    background-color: #eee;
+    align-self: stretch;
+}

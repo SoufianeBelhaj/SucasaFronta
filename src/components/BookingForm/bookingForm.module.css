@@ -1,0 +1,44 @@
+/* user info css */
+
+.form {
+  width: 100%;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.formGroup label {
+  font-size: 12px;
+  /* ⚠️ 5px was unreadable */
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.formGroup input,
+.formGroup select {
+  padding: 8px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  max-width: 310px;
+  font-weight: 300;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.formRow {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.half {
+  flex: 1;
+}

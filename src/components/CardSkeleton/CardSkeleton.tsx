@@ -1,14 +1,14 @@
-import "./cardSkeleton.css";
+import styles from "./cardSkeleton.module.css";
 
 function CardSkeleton() {
     return (
-        <div className="card skeleton">
-            <div className="skeleton-img" />
-            <div className="card-content">
-                <div className="skeleton-line title" />
-                <div className="skeleton-line" />
-                <div className="skeleton-line short" />
-                <div className="skeleton-button" />
+        <div className={`${styles.card} ${styles.skeleton}`}>
+            <div className={styles.skeletonImg} />
+            <div className={styles.cardContent}>
+                <div className={`${styles.skeletonLine} ${styles.title}`} />
+                <div className={styles.skeletonLine} />
+                <div className={`${styles.skeletonLine} ${styles.short}`} />
+                <div className={styles.skeletonButton} />
             </div>
         </div>
     );

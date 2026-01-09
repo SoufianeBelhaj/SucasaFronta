@@ -1,29 +1,35 @@
 import axios from "axios";
 import type { Booking } from "../types/booking";
+import { buildUrl } from "../utils/buildUrl";
+const apiUrl = import.meta.env.VITE_API_URL;
 
 export const bookingsService = {
-    getListingBookings: async (listingId: number, status: string | undefined): Promise<Booking[]> => {
-        let url = `http://localhost:8080/api/bookings?listingId=${listingId}`;
-
-        if (status)
-            url = `${url}&status=${status}`
+    getListingBookings: async (listingId: number | undefined, status: string | undefined): Promise<Booking[]> => {
+        const url = buildUrl("/bookings", {
+            listingId,
+            status,
+        });
 
         const { data } = await axios.get<Booking[]>(url);
 
         return data;
     },
     getBooking: async (bookingId: number | null | undefined) => {
-        const { data } = await axios.get<Booking>(`http://localhost:8080/api/bookings/${bookingId}`);
+        const { data } = await axios.get<Booking>(`${apiUrl}/bookings/${bookingId}`);
         return data;
     },
-    // bookingService.ts
-    cancelBooking: async (id: string) => {
-        const { data } = await axios.delete<Booking>(`http://localhost:8080/api/bookings/${id}`);
+    cancelBooking: async (id: number) => {
+        const { data } = await axios.delete<Booking>(`${apiUrl}/bookings/${id}`);
         return data;
     },
     getUserBookings: async (userId: number) => {
-        const { data } = await axios.get<Booking>(`http://localhost:8080/api/bookings?userId=${userId}`);
+        const { data } = await axios.get<Booking>(`${apiUrl}/bookings?userId=${userId}`);
         return data;
-    }
+    },
+    addBooking: async (userId: number, listingId: number) => {
+        const payload = { userId, listingId }
+        const { data, status } = await axios.post(`${apiUrl}/bookings`, payload);
+        return { data, status };
+    },
 
 }

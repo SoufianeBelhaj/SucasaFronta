@@ -1,0 +1,51 @@
+/* ------------------------ */
+/* Amenities                */
+/* ------------------------ */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 6px;
+}
+
+.option {
+    height: 150px;
+    width: 200px;
+    position: relative;
+    padding: 12px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    font-size: 0.8rem;
+    color: #334155;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.option span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+}
+
+/* Hover */
+.option:hover {
+    background: #e0ecff;
+    color: #1d4ed8;
+}
+
+/* Selected */
+.option:has(input:checked) {
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+}

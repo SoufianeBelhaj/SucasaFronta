@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import "./datePicker.css";
+import { Calendar } from "lucide-react";
+import styles from "./datePicker.module.css";
 
 export interface DateRange {
     start: string | null | undefined;
     end: string | null | undefined;
 }
 
-interface DatePrickerProps {
+interface DatePickerProps {
     value: DateRange;
     onChange: (value: DateRange) => void;
     excludeDates?: DateRange[] | undefined;
@@ -22,14 +23,12 @@ export default function DatePicker({
     collapsible = false,
     autoCloseOnSelect = true,
     placeholder = "Date d'arrivée  —  Date de départ"
-}: DatePrickerProps) {
+}: DatePickerProps) {
     const { start, end } = value;
     const currentDate = new Date();
-    const [currentMonth, setCurrentMonth] = useState(currentDate);
+    const [currentMonth, setCurrentMonth] = useState(new Date());
     const [hoverDate, setHoverDate] = useState<Date | null>(null);
-
     const [open, setOpen] = useState(!collapsible);
-
     const wrapperRef = useRef<HTMLDivElement>(null);
 
     const startDate = start ? new Date(start) : null;
@@ -37,7 +36,6 @@ export default function DatePicker({
 
     useEffect(() => {
         if (!collapsible) return;
-
         function handleClickOutside(e: MouseEvent) {
             if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
                 setOpen(false);
@@ -57,34 +55,31 @@ export default function DatePicker({
             return;
         }
 
-        if (new Date(dateStr) > startDate) {
+        const clickedDate = new Date(dateStr);
+        if (clickedDate > startDate) {
             onChange({ start, end: dateStr });
-        } else if (new Date(dateStr).toDateString() === startDate.toDateString()) {
-            onChange({ start: null, end: null })
-        }
-        else {
+            if (autoCloseOnSelect && collapsible) setOpen(false);
+        } else if (clickedDate.toDateString() === startDate.toDateString()) {
+            onChange({ start: null, end: null });
+        } else {
             onChange({ start: dateStr, end: "" });
         }
     }
 
     function isInRange(date: Date) {
         if (!startDate) return false;
-
         if (startDate && !endDate && hoverDate) {
             return date > startDate && date <= hoverDate;
         }
-
         if (startDate && endDate) {
             return date > startDate && date < endDate;
         }
-
         return false;
     }
 
     function generateCalendar(dateObj: Date) {
         const year = dateObj.getFullYear();
         const month = dateObj.getMonth();
-
         const firstDay = new Date(year, month, 1).getDay();
         const totalDays = daysInMonth(year, month);
 
@@ -92,54 +87,50 @@ export default function DatePicker({
         for (let i = 0; i < firstDay; i++) days.push(null);
         for (let d = 1; d <= totalDays; d++) days.push(d);
 
-        function format(d: number) {
-            return `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        }
+        const format = (d: number) =>
+            `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
         return (
-            <div className="month-container" key={month}>
-                {/* Month header */}
-                <div className="month-header">
-                    <span>
-                        {dateObj.toLocaleString("default", { month: "long" })} {year}
-                    </span>
+            <div className={styles.monthContainer} key={month}>
+                <div className={styles.monthHeader}>
+                    {dateObj.toLocaleString("fr-FR", { month: "long", year: "numeric" })}
                 </div>
 
-                {/* Weekday labels */}
-                <div className="calendar-grid">
-                    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
-                        <div key={d} className="day-label">{d}</div>
+                <div className={styles.calendarGrid}>
+                    {["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"].map((d) => (
+                        <div key={d} className={styles.dayLabel}>{d}</div>
                     ))}
 
-                    {/* Days */}
                     {days.map((d, i) => {
-                        if (d === null) return <div key={i} />;
+                        if (d === null) return <div key={`empty-${i}`} />;
 
                         const dayDate = new Date(year, month, d, 1);
                         const dateStr = format(d);
 
-                        const isStart = startDate && dayDate.toDateString() === startDate.toDateString();
-                        const isEnd = endDate && dayDate.toDateString() === endDate.toDateString();
-                        const isPast = dayDate < currentDate || (startDate && dayDate < startDate);
+                        const isStart = startDate?.toDateString() === dayDate.toDateString();
+                        const isEnd = endDate?.toDateString() === dayDate.toDateString();
+                        const isPast = dayDate < new Date(currentDate.setHours(0, 0, 0, 0));
                         const inRange = isInRange(dayDate);
-                        const isExcluded = !excludeDates ? false : excludeDates.some(date => date.start && date.end &&
-                            (
-                                (dayDate >= new Date(date.start)) && (dayDate <= new Date(date.end)) ||
-                                (startDate && (startDate <= new Date(date.start)) && (dayDate >= new Date(date.end)))
-                            )
-                        )
+
+                        const isExcluded = excludeDates?.some(range => {
+                            if (!range.start || !range.end) return false;
+                            const s = new Date(range.start);
+                            const e = new Date(range.end);
+                            return dayDate >= s && dayDate <= e;
+                        });
+
+                        const classes = [
+                            styles.dayCell,
+                            isStart && styles.start,
+                            isEnd && styles.end,
+                            inRange && styles.range,
+                            (isPast || isExcluded) && styles.disabled
+                        ].filter(Boolean).join(" ");
 
                         return (
                             <div
-                                key={i}
-                                className={[
-                                    "day-cell",
-                                    isStart ? "start" : "",
-                                    isEnd ? "end" : "",
-                                    inRange ? "range" : "",
-                                    isPast ? "disabled" : "",
-                                    isExcluded ? "disabled" : "",
-                                ].join(" ")}
+                                key={dateStr}
+                                className={classes}
                                 onClick={() => handleDayClick(dateStr)}
                                 onMouseEnter={() => setHoverDate(dayDate)}
                                 onMouseLeave={() => setHoverDate(null)}
@@ -154,67 +145,29 @@ export default function DatePicker({
     }
 
     const nextMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1);
-
-
-    const collapsedLabel =
-        start && end
-            ? `${start}  —  ${end}`
-            : start
-                ? `${start}  —  ...`
-                : placeholder;
+    const collapsedLabel = start && end ? `${start}  —  ${end}` : start ? `${start}  —  ...` : placeholder;
 
     return (
-        <div className="datepicker-wrapper" ref={wrapperRef}>
+        <div className={styles.datepickerWrapper} ref={wrapperRef}>
             {collapsible && (
-                <div className="datepicker-field" onClick={() => setOpen(!open)}>
+                <div className={styles.datepickerField} onClick={() => setOpen(!open)}>
+                    <span className={styles.icon}><Calendar size={20} strokeWidth={1.5} /></span>
                     {collapsedLabel}
                 </div>
             )}
 
-            {collapsible && open && (
-                <div className="datepicker-popup">
-                    <div className="two-month-picker">
-                        <div className="nav-bar">
-                            <button onClick={() =>
-                                setCurrentMonth(
-                                    new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1)
-                                )
-                            }>
-                                ←
-                            </button>
-
-                            <button onClick={() =>
-                                setCurrentMonth(
-                                    new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1)
-                                )
-                            }>
-                                →
-                            </button>
+            {open && (
+                <div className={collapsible ? styles.datepickerPopup : ""}>
+                    <div className={styles.twoMonthPicker}>
+                        <div className={styles.navBar}>
+                            <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1))}>←</button>
+                            <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1))}>→</button>
                         </div>
 
-                        <div className="months-wrapper">
+                        <div className={styles.monthsWrapper}>
                             {generateCalendar(currentMonth)}
                             {generateCalendar(nextMonth)}
                         </div>
-                    </div>
-                </div>
-            )}
-
-            {!collapsible && (
-                <div className="two-month-picker">
-                    <div className="nav-bar">
-                        <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1))}>
-                            ←
-                        </button>
-
-                        <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1))}>
-                            →
-                        </button>
-                    </div>
-
-                    <div className="months-wrapper">
-                        {generateCalendar(currentMonth)}
-                        {generateCalendar(nextMonth)}
                     </div>
                 </div>
             )}

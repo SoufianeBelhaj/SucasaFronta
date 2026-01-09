@@ -1,7 +1,7 @@
 import { AtSign, Mail, Phone } from "lucide-react";
-import type { User } from "../../types/user";
-import "./bookingsDrawer.css";
 import { useState } from "react";
+import type { User } from "../../types/user";
+import styles from "./bookingsDrawer.module.css";
 
 type DrawerProps = {
     isOpen: boolean;
@@ -10,40 +10,51 @@ type DrawerProps = {
     users: User[];
 };
 
-export function BookingsDrawer({ isOpen, onClose, date, users }: DrawerProps) {
-    const [openPhoneUserId, setOpenPhoneUserId] = useState<string | null>(null);
-    const [copiedUserId, setCopiedUserId] = useState<string | null>(null);
-    const copyPhone = async (userId: string, phone: string) => {
+export function BookingsDrawer({
+    isOpen,
+    onClose,
+    date,
+    users,
+}: DrawerProps) {
+    const [openPhoneUserId, setOpenPhoneUserId] = useState<number | null>(null);
+    const [copiedUserId, setCopiedUserId] = useState<number | null>(null);
+
+    const copyPhone = async (userId: number, phone: string) => {
         await navigator.clipboard.writeText(phone);
         setCopiedUserId(userId);
         setTimeout(() => setCopiedUserId(null), 1500);
     };
+
+    if (!isOpen) return null;
+
     return (
-        isOpen ? (<div className={`drawer ${isOpen ? "open" : ""}`}>
-            <div className="drawer-header">
-                <h3>Bookings {date && `for ${date}`}</h3>
-                <button onClick={onClose}>✕</button>
+        <div className={`${styles.drawer} ${styles.open}`}>
+            <div className={styles.drawerHeader}>
+                <h4>
+                    Réservations | {date && <span> {date}</span>}
+                </h4>
+                {/* <button onClick={onClose}>✕</button> */}
             </div>
 
-            <div className="drawer-content">
+            <div className={styles.drawerContent}>
                 {users.length === 0 ? (
-                    <p>No bookings for this day.</p>
+                    <p className={styles.contentMessage}>Aucune réservation pour ce jour</p>
                 ) : (
                     <ul>
                         {users.map((user) => (
-                            <li key={user.id} className="drawer-user">
-                                <button className="drawer-user-button">
-                                    {`${user.fName.charAt(0).toUpperCase()}${user.lName.charAt(0).toUpperCase()}`}
+                            <li key={user.id} className={styles.drawerUser}>
+                                <button className={styles.drawerUserButton}>
+                                    {`${user.fName[0] && user.fName[0].toUpperCase()}${user.lName[0] && user.lName[0].toUpperCase()}`}
                                 </button>
-                                <div className="user-info">
+
+                                <div className={styles.userInfo}>
                                     <strong>{`${user.fName} ${user.lName}`}</strong>
                                     {user.email && <span>{user.email}</span>}
                                 </div>
 
-                                <div className="user-actions">
-
+                                <div className={styles.userActions}>
                                     {user.phoneNum && (
-                                        <div className="phone-action">
+                                        <div className={styles.phoneAction}>
                                             <input
                                                 type="text"
                                                 readOnly
@@ -52,19 +63,27 @@ export function BookingsDrawer({ isOpen, onClose, date, users }: DrawerProps) {
                                                         ? "Copied!"
                                                         : user.phoneNum
                                                 }
-                                                className={`phone-input ${openPhoneUserId === user.id ? "open" : ""
-                                                    } ${copiedUserId === user.id ? "copied" : ""}`}
+                                                className={[
+                                                    styles.phoneInput,
+                                                    openPhoneUserId === user.id &&
+                                                    styles.openPhone,
+                                                    copiedUserId === user.id &&
+                                                    styles.copied,
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(" ")}
                                                 onClick={() =>
-                                                    copyPhone(user.id, user.phoneNum)
+                                                    copyPhone(user.id, user.phoneNum!)
                                                 }
                                             />
 
                                             <button
-                                                className="icon-btn"
-                                                aria-label={`Show phone for ${user.fName}`}
+                                                className={styles.iconBtn}
                                                 onClick={() =>
                                                     setOpenPhoneUserId(
-                                                        openPhoneUserId === user.id ? null : user.id
+                                                        openPhoneUserId === user.id
+                                                            ? null
+                                                            : user.id
                                                     )
                                                 }
                                             >
@@ -75,8 +94,7 @@ export function BookingsDrawer({ isOpen, onClose, date, users }: DrawerProps) {
 
                                     {user.email && (
                                         <button
-                                            className="icon-btn"
-                                            aria-label={`Email ${user.fName}`}
+                                            className={styles.iconBtn}
                                             onClick={() =>
                                                 (window.location.href = `mailto:${user.email}`)
                                             }
@@ -86,8 +104,7 @@ export function BookingsDrawer({ isOpen, onClose, date, users }: DrawerProps) {
                                     )}
 
                                     <button
-                                        className="icon-btn"
-                                        aria-label={`Message ${user.fName}`}
+                                        className={styles.iconBtn}
                                         onClick={() =>
                                             (window.location.href = `/direct-messages/${user.id}`)
                                         }
@@ -100,6 +117,6 @@ export function BookingsDrawer({ isOpen, onClose, date, users }: DrawerProps) {
                     </ul>
                 )}
             </div>
-        </div>) : <></>
+        </div>
     );
 }

@@ -1,14 +1,29 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import "./dropdownMenu.css";
+import styles from "./dropdownMenu.module.css";
 
-export function DropDownMenu({ title, items }) {
-    const [open, setOpen] = useState(false);
-    const menuRef = useRef(null);
+export interface DropDownItem {
+    id: number;
+    content?: string;
+    icon?: ReactNode;
+    link?: string;
+    action?: () => void;
+    isSeparator?: boolean;
+    isImportant?: boolean;
+}
+
+interface PropsType {
+    title: string;
+    items: DropDownItem[];
+}
+
+export function DropDownMenu({ title, items }: PropsType) {
+    const [open, setOpen] = useState<boolean>(false);
+    const menuRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
-        function handleClickOutside(e: { target: any; }) {
-            if (menuRef.current && !menuRef.current.contains(e.target)) {
+        function handleClickOutside(e: MouseEvent) {
+            if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
                 setOpen(false);
             }
         }
@@ -18,29 +33,49 @@ export function DropDownMenu({ title, items }) {
     }, []);
 
     return (
-        <div className="user-menu"ref={menuRef}>
-            <button className="user-button" onClick={() => setOpen(!open)}>
+        <div className={styles.userMenu} ref={menuRef}>
+            <button className={styles.userButton} onClick={() => setOpen(!open)}>
                 {title}
             </button>
 
             {open && (
-                <div className="user-dropdown">
-                    {
-                        items.map((item) => {
+                <div className={styles.userDropdown}>
+                    {items.map((item) => {
+                        const itemClasses = `${styles.menuItem} ${item.isImportant ? styles.important : ""}`;
+
+                        if (item.isSeparator)
+                            return <div key={item.id} className={styles.userSeparator} />;
+
+                        if (item.link)
                             return (
-                                <>
-                                    {item.link ? (
-                                        <Link key={item.id} to={item.link}>{item.icon ? item.icon : null }{`${item.content}`}</Link>
-                                    ) : item.action ? (
-                                        <button key={item.id} onClick={item.action}>{item.icon ? item.icon : null }{item.content}</button>
-                                    ) : item.isSeparator ? (
-                                        <div className="user-separator" />
-                                    ) : null
-                                    }
-                                </>
-                            )
-                        })
-                    }
+                                <Link
+                                    key={item.id}
+                                    to={item.link}
+                                    className={itemClasses}
+                                    onClick={() => setOpen(false)}
+                                >
+                                    {item.icon && <span className={styles.dropdownIcon}>{item.icon}</span>}
+                                    {item.content}
+                                </Link>
+                            );
+
+                        if (item.action)
+                            return (
+                                <button
+                                    key={item.id}
+                                    onClick={() => {
+                                        item.action?.();
+                                        setOpen(false);
+                                    }}
+                                    className={itemClasses}
+                                >
+                                    {item.icon && <span className={styles.dropdownIcon}>{item.icon}</span>}
+                                    {item.content}
+                                </button>
+                            );
+
+                        return null;
+                    })}
                 </div>
             )}
         </div>

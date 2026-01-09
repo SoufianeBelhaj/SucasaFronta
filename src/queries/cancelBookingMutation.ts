@@ -1,7 +1,7 @@
 import { bookingsService } from "../api/bookingsService";
 
 export const cancelBookingMutation = () => ({
-    mutationFn: async (bookingId: string) => {
+    mutationFn: async (bookingId: number) => {
         return bookingsService.cancelBooking(bookingId);
     },
 });

@@ -1,13 +1,16 @@
-// components/LoadingPopup.tsx
-import "./loadingPopup.css";
+import styles from "./loadingPopup.module.css";
 
-export default function LoadingPopup({ open }: { open: boolean }) {
+interface LoadingPopupProps {
+    open: boolean;
+}
+
+export default function LoadingPopup({ open }: LoadingPopupProps) {
     if (!open) return null;
 
     return (
-        <div className="lp-overlay">
-            <div className="lp-popup">
-                <div className="lp-spinner"></div>
+        <div className={styles.lpOverlay}>
+            <div className={styles.lpPopup}>
+                <div className={styles.lpSpinner}></div>
                 <p>Loading...</p>
             </div>
         </div>

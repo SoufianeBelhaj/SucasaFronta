@@ -1,6 +1,6 @@
 import { userService } from "../api/userService";
 
 export const userInfosQuery = () => ({
-    queryKey: ['userinfo'],
+    queryKey: ['user'],
     queryFn: async () => userService.getUser(),
 });

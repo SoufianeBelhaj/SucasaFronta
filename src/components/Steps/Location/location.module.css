@@ -1,0 +1,215 @@
+/* ------------------------ */
+/* Container Layout         */
+/* ------------------------ */
+.container {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+/* ------------------------ */
+/* Titles                   */
+/* ------------------------ */
+.title {
+    margin-bottom: 0px;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* ------------------------ */
+/* Left Column (Search + Map) */
+/* ------------------------ */
+.leftColumn {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: visible;
+}
+
+/* Labels */
+.label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+/* Search Wrapper */
+.searchWrapper {
+    position: relative;
+    /* margin-bottom: 16px; */
+}
+
+/* Search Input */
+.searchInput {
+    width: 100%;
+    padding: 12px 14px 12px 36px !important;
+    /* left padding for icon */
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    font-size: 0.95rem;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchInput:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+
+/* Search Icon */
+.searchIcon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.searchInput:focus+.searchIcon,
+.searchWrapper:hover .searchIcon {
+    color: #2563eb;
+}
+
+/* Suggestions dropdown */
+.suggestions {
+    position: absolute;
+    top: 50px;
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    list-style: none;
+    padding: 0;
+    z-index: 1002;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.suggestions li {
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.suggestions li:hover {
+    background: #f0f4ff;
+}
+
+.suggestions li:not(:last-child) {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Map container */
+.mapContainer {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.map {
+    width: 100%;
+    height: 100%;
+}
+
+/* ------------------------ */
+/* Right Column (Inputs)    */
+/* ------------------------ */
+.rightColumn {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: end;
+}
+
+.rightColumn label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.rightColumn input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 0.95rem;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rightColumn input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+
+/* ------------------------ */
+/* Mobile Responsiveness    */
+/* ------------------------ */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .leftColumn,
+    .rightColumn {
+        flex: 1;
+    }
+
+    .searchWrapper {
+        margin-bottom: 12px;
+    }
+}
+
+.mapHint {
+    width: 315px;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    z-index: 1000;
+}
+
+.searchContainer {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    z-index: 1001;
+    width: 300px;
+}
+
+
+/* ------------------------ */
+/* Error Styles             */
+/* ------------------------ */
+.errorText {
+    color: #dc2626;
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.errorInput {
+    border-color: #dc2626 !important;
+    background: #fff5f5;
+    border: 0.5px solid #dc2626 !important;
+}
+
+.formSection {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* margin-top: 32px; */
+}

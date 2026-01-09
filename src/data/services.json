@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "value": "wifi",
+        "display_name": "Wi-Fi"
+    },
+    {
+        "id": 2,
+        "value": "parking",
+        "display_name": "Parking"
+    },
+    {
+        "id": 3,
+        "value": "airCond",
+        "display_name": "Climatisation"
+    },
+    {
+        "id": 4,
+        "value": "pool",
+        "display_name": "Piscine"
+    }
+]

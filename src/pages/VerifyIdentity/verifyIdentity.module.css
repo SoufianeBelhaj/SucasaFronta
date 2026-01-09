@@ -1,0 +1,94 @@
+.page {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.card {
+    max-width: 520px;
+    width: 100%;
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid #eee;
+}
+
+.card h2 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.formGroup label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.formGroup input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+.uploadBox {
+    border: 2px dashed #ccc;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.uploadHint {
+    font-size: 12px;
+    color: #666;
+}
+
+.verifyBtn {
+    width: 100%;
+    padding: 14px;
+    background: #0077ff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.verifyBtn:hover {
+    background: #0062d1;
+}
+
+.disclaimer {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    .row {
+        flex-direction: column;
+    }
+}

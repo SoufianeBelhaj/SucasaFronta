@@ -1,204 +1,232 @@
-import React, { useCallback, useState } from "react";
-import { useLoaderData, type LoaderFunctionArgs, type ActionFunctionArgs, useSubmit, redirect } from "react-router-dom";
-import type { QueryClient } from "@tanstack/react-query";
-import { Clipboard as ClipboardIcon } from "lucide-react";
-import DatePicker, { type DateRange } from "../../components/DatePicker/DatePicker.tsx";
-import ImageCarousel from "../../components/ImageCarousel/ImageCarousel.tsx";
-import BookingForm from "../../components/BookingForm/BookingForm.tsx";
-import Snackbar from "../../components/Snackbar/Snackbar.tsx";
-import LoadingPopup from "../../components/LoadingPopup/LoadingPopup.tsx";
-import type { User } from "../../types/user.ts";
-import type { Listing } from "../../types/listing.ts";
-import type { Booking as Bookings } from "../../types/booking.ts";
-import { userInfosQuery } from "../../queries/userInfoQuery.ts";
-import { listingInfoQuery } from "../../queries/listingInfoQuery.ts";
-import { listingBookingsInfoQuery } from "../../queries/listingBookingsInfoQuery.ts";
-import { listingService } from "../../api/listingService.ts";
-import "./bookings.css";
-
-interface LoaderData { user?: User; listing?: Listing; bookings?: Bookings[]; };
-
-export async function loader({ params }: LoaderFunctionArgs, queryClient: QueryClient): Promise<LoaderData> {
-  const { id } = params;
-  const requests = [];
-  const query1 = userInfosQuery();
-  requests.push((queryClient.getQueryData(query1.queryKey) ?? (await queryClient.fetchQuery(query1))));
-  if (id) {
-    const listingId = parseInt(id);
-    const query2 = listingInfoQuery(listingId);
-    const query3 = listingBookingsInfoQuery(listingId);
-
-    requests.push((queryClient.getQueryData(query2.queryKey) ?? (await queryClient.fetchQuery(query2))));
-    requests.push((queryClient.getQueryData(query3.queryKey) ?? (await queryClient.fetchQuery(query3))));
-  }
-
-  const [user, listing, bookings] = await Promise.all(requests);
-
-  let returnValue = {};
-
-  if (user) returnValue = { user };
-  if (listing) returnValue = { ...returnValue, listing };
-  if (bookings) returnValue = { ...returnValue, bookings };
-
-  return returnValue;
-};
-
-export async function action({ request }: ActionFunctionArgs, queryClient: QueryClient) {
-  const formData = await request.formData();
-  const payload = Object.fromEntries(formData) as unknown as BookingPayload & FormDataType & DateRange;
-  const { data, status } = await listingService.addBooking(payload);
-  if (status === 201)
-    return redirect(`/booking/confirmation/${data.id}`);
-  return;
-}
-
-export interface BookingPayload {
-  userId: number;
-  listingId: number;
-}
-
-export interface FormDataType {
-  firstname: string | undefined;
-  lastname: string | undefined;
-  email: string | undefined;
-  country: string | undefined;
-  phone: string | undefined;
-}
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { listingInfoQuery } from "../../queries/listingInfoQuery";
+import useAuth from "../../auth/useAuth";
+import BookingForm from "../../components/BookingForm/BookingForm";
+import type { BookingFormData } from "../../types/bookingFormData";
+import ImageCarousel from "../../components/ImageCarousel/ImageCarousel";
+import styles from "./bookings.module.css";
+import { useState, type FormEvent } from "react";
+import { PayPalButtons } from "@paypal/react-paypal-js";
 
 function Bookings() {
-  const data = useLoaderData() as LoaderData;
-  if (!data) return null;
-  const { user, listing, bookings } = data;
-  const [loading, setLoading] = useState(false);
-  const [range, setRange] = useState<DateRange>({ start: "", end: "" });
-  const [formData, setFormData] = useState<FormDataType>({
-    firstname: user?.fName,
-    lastname: user?.lName,
-    email: user?.email,
-    country: user?.country,
-    phone: user?.phoneNum,
-  });
-  const [duration, setDuration] = useState<number>(0);
-  const [open, setOpen] = useState<boolean>(false);
-  const submit = useSubmit();
+  const auth = useAuth();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
-  const submitCallBackFunc = useCallback(() => {
-    setLoading(true);
-    submit({ userId: user?.id, listingId: listing?.id, ...range }, { method: "post" });
-  },
-    [user,
-      user?.id,
-      listing,
-      listing?.id,
-      range
-    ])
+  const { user } = auth ? auth : { user: null };
+  const bookingFormData: BookingFormData | undefined = user ? {
+    firstname: user.fName,
+    lastname: user.lName,
+    email: user.email,
+    phone: user.phoneNum,
+    country: user.country
+  } : undefined;
 
-  const bookedDates = bookings?.map<DateRange>((b: Bookings) => ({ start: b.start, end: b.end }));
-  const disableSubmit = !range || !range.start || !range.end || range.start === "" || range.end === "";
+  const listingId = searchParams ? searchParams.get("listingId") : undefined;
+  const start = searchParams ? searchParams.get("start") : undefined;
+  const end = searchParams ? searchParams.get("end") : undefined;
 
-  const copy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setOpen(true);
-  };
+  const { data: listing, isLoading } = useQuery({ ...listingInfoQuery(listingId || ""), enabled: !!listingId });
 
-  const handleUserInfoChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const diffTime = start && end ? Math.abs(new Date(end).getTime() - new Date(start).getTime()) : 0;
+  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  const totalPrice = listing ? listing.price * diffDays : 0;
 
-  const handleChange = (value: DateRange) => {
-    setRange(value);
+  function handlePayment(formData: FormData) {
+    console.log(formData)
 
-    if (value && value.start && value.end && value.start !== "" && value.end !== "") {
-      const toDays = 1000 * 60 * 60 * 24;
-      const startDate = new Date(value.start);
-      const endDate = new Date(value.end);
-      const millisDuration = endDate.getTime() - startDate.getTime();
+    // fake success
+    // navigate("/payment-success");
+  }
 
-      setDuration(millisDuration / toDays);
+  const handleCreateOrder = (data, actions) => {
+    return actions.order.create({
+      purchase_units: [{
+        amount: {
+          currency_code: "EUR",
+          value: totalPrice.toFixed(2)
+        }
+      }]
+    });
+  }
+  // const handleCreateOrder = async () => {
+  //   try {
+  //     const response = await fetch("http://localhost:8080/api/orders", {
+  //       method: "POST",
+  //       headers: { "Content-Type": "application/json", },
+  //       // use the "body" param to optionally pass additional order information
+  //       // like product ids and quantities
+  //       body: JSON.stringify({
+  //         cart: [
+  //           {
+  //             id: "YOUR_PRODUCT_ID",
+  //             quantity: "YOUR_PRODUCT_QUANTITY",
+  //           },
+  //         ],
+  //       }),
+  //     });
+
+  //     const orderData = await response.json();
+
+
+  //     if (orderData.id) {
+
+  //       console.log(orderData.id);
+
+  //       return orderData.id;
+  //     } else {
+  //       const errorDetail = orderData?.details?.[0];
+  //       const errorMessage = errorDetail
+  //         ? `${errorDetail.issue} ${errorDetail.description} (${orderData.debug_id})`
+  //         : JSON.stringify(orderData);
+  //       throw new Error(errorMessage);
+  //     }
+  //   } catch (error) {
+  //     console.error(error);
+  //     setMessage(`Could not initiate PayPal Checkout...${error}`);
+  //   }
+  // }
+
+  const handleApprove = async (data, actions) => {
+
+    try {
+      const response = await fetch(`/api/orders/${data.orderID}/capture`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", },
+        }
+      );
+
+      const orderData = await response.json();
+      // Three cases to handle:
+      //   (1) Recoverable INSTRUMENT_DECLINED -> call actions.restart()
+      //   (2) Other non-recoverable errors -> Show a failure message
+      //   (3) Successful transaction -> Show confirmation or thank you message
+
+      const errorDetail = orderData?.details?.[0];
+
+      if (errorDetail?.issue === "INSTRUMENT_DECLINED") {
+        // (1) Recoverable INSTRUMENT_DECLINED -> call actions.restart()
+        // recoverable state, per https://developer.paypal.com/docs/checkout/standard/customize/handle-funding-failures/
+
+        return actions.restart();
+
+      } else if (errorDetail) {
+        // (2) Other non-recoverable errors -> Show a failure message
+
+        throw new Error(`${errorDetail.description} (${orderData.debug_id})`);
+
+      } else {
+        // (3) Successful transaction -> Show confirmation or thank you message
+        // Or go to another URL:  actions.redirect('thank_you.html');
+
+        const transaction = orderData.purchase_units[0].payments.captures[0];
+
+        setMessage(`Transaction ${transaction.status}: ${transaction.id}. See console for all available details`);
+        console.log("Capture result", orderData, JSON.stringify(orderData, null, 2));
+      }
+
+    } catch (error) {
+      console.error(error);
+      setMessage(`Sorry, your transaction could not be processed...${error}`);
     }
   }
 
-  if (!listing) return <p>Erreur : logement introuvable.</p>;
+  if (isLoading) return "is loading!";
+
+  if (!searchParams) {
+    return (
+      <div className={styles.error}>
+        <p>Informations de réservation manquantes.</p>
+        <Link to="/">Retour à l'accueil</Link>
+      </div>
+    );
+  }
+
+  if (!listing)
+    return "Listing not found!"
 
   return (
-    <div className="container">
-      <LoadingPopup open={loading} />
-      <div className="left-container">
-        <div className="reservation-info">
+    <div className={styles.paymentPage}>
+      {/* LEFT */}
+      <aside className={styles.summary}>
 
-          <ImageCarousel
-            images={[
-              listing.image,
-            ]}
-          />
+        <ImageCarousel images={listing.images} />
 
-          <div className="reservation-summary-container">
-            <h4>{listing.title}</h4>
-            <span className="location"
-              onClick={() => copy(listing.location)}>
-              {listing.location}
-              <ClipboardIcon size={18} strokeWidth={1} />
-            </span>
-            <div className="reservation-dates">
-              <div className="dates-row">
-                <div>Arrivée:</div>
-                <div>{range.start ? new Date(range.start).toDateString() : "-"}</div>
-              </div>
-              <div className="dates-row">
-                <div>Départ:</div>
-                <div>{range.end ?
-                  new Date(range.end).toDateString() :
-                  "-"
-                }
-                </div>
-              </div>
-            </div>
-            {duration > 0 ? (
-              <span className="info-badge">
-                {(duration * listing.price).toLocaleString()} € total • {duration} nuits
-              </span>
-            ) : (
-              <span className="info-badge" style={{ opacity: 0.6 }}>
-                Sélectionnez vos dates
-              </span>
-            )}
-          </div>
+        <h3>{listing.title}</h3>
+        <p className={styles.location}>📍 {listing.location}</p>
+
+        <div className={styles.summaryRow}>
+          <span>Dates</span>
+          <span>
+            {start} to {end}
+          </span>
         </div>
-      </div>
-      <div className="right-container">
-        <section className="booking-section">
-          <div className="datepicker-wrapper">
-            <DatePicker
-              value={range}
-              onChange={handleChange}
-              excludeDates={bookedDates}
-            />
+
+        <div className={styles.summaryRow}>
+          <span>{listing.price}€ × {diffDays} nuits</span>
+          <span>{totalPrice}€</span>
+        </div>
+
+        <div className={styles.total}>
+          <span>Total</span>
+          <strong>{totalPrice}€</strong>
+        </div>
+      </aside>
+
+      <div className={styles.paymentForm}>
+        <h2>Vos coordonnées</h2>
+
+        {bookingFormData && <BookingForm formData={bookingFormData} onChange={function (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>): void {
+          throw new Error("Function not implemented.");
+        }} />}
+        <h2>Confirmer et payer</h2>
+
+        {/* <form action={handlePayment}>
+          <div className={styles.formGroup}>
+            <label>Nom sur la carte</label>
+            <input name="userName" required placeholder="Jean Dupont" />
           </div>
-        </section>
 
-        <div className="divider" />
+          <div className={styles.formGroup}>
+            <label>Numéro de carte</label>
+            <input name="cardNumber" required placeholder="1234 5678 9012 3456" />
+          </div>
 
-        <section className="user-section">
-          <h4>Vos informations</h4>
-          <BookingForm
-            formData={formData}
-            onChange={handleUserInfoChange}
-          />
-        </section>
+          <div className={styles.row}>
+            <div className={styles.formGroup}>
+              <label>Date d’expiration</label>
+              <input name="expiryDate" required placeholder="MM / AA" />
+            </div>
 
-        <button
-          className={`booking-btn ${disableSubmit ? "disabled" : ""}`}
-          onClick={submitCallBackFunc}
-        >
-          Confirmer
-        </button>
+            <div className={styles.formGroup}>
+              <label>CVC</label>
+              <input name="cardVerifCode" required placeholder="123" />
+            </div>
+          </div>
+
+          <button className={styles.payBtn}>
+            Payer {totalPrice}€
+          </button>
+        </form> */}
+
+
+        <PayPalButtons
+          style={{
+            shape: "rect",
+            layout: "vertical",
+            color: "silver",
+            label: "paypal",
+          }}
+          createOrder={handleCreateOrder}
+          onApprove={handleApprove}
+        />
       </div>
-      <Snackbar
-        message="Adresse copiée !"
-        open={open}
-        onClose={() => setOpen(false)}
-      />
-    </div >
+
+      {/* RIGHT */}
+
+    </div>
   );
 }
 

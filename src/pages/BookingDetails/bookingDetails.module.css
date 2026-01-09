@@ -1,0 +1,83 @@
+/* bookingDetails.module.css */
+.bookingDetailsContainer {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.bookingDetailsHeader {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.bookingId {
+    font-size: 14px;
+    color: #777;
+}
+
+.statusBadge {
+    display: inline-block;
+    margin: 10px 0;
+    padding: 6px 14px;
+    background: #f0f6ff;
+    color: #0077ff;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.totalBox {
+    margin-top: 16px;
+    padding: 14px;
+    background: #f7f9fc;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    gap: 12px;
+}
+
+.cancelButton {
+    padding: 12px 18px;
+    background: #ff4d4f;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secondaryButton {
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.cancelInfo {
+    color: #999;
+    font-size: 14px;
+}
