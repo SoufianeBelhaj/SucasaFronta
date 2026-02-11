@@ -1,10 +1,11 @@
+// AuthContext.ts
 import { createContext } from "react";
-import type { User } from "../types/user";
+import type { Utilisateur } from "../types/Utilisateur.ts";
 
 export interface AuthContextType {
-    user: User | undefined;
-    isPending: boolean;
     error: Error | null;
+    isPending: boolean;
+    user: Utilisateur | null; // Changed from undefined to null for consistency
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);

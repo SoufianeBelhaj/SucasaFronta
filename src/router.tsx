@@ -1,18 +1,18 @@
 import App from './App.tsx';
-import Home from './pages/Home/Home.tsx';
-import Listing from './pages/Listing/Listing.tsx';
-import Bookings from './pages/Bookings/Bookings.tsx';
-import MyBookings from './pages/MyBookings/MyBookings.tsx';
-import Login from './pages/Login/Login.tsx';
-import Register from './pages/Register/Register.tsx';
-import BookingConfirmation from "./pages/BookingDetails/BookingDetails.tsx";
-import MyListings from './pages/Host/MyListings/MyListings.tsx';
+import Home from './pages/Home.tsx';
+import Listing from './pages/Listing.tsx';
+import Bookings from './pages/Bookings.tsx';
+import MyBookings from './pages/MyBookings.tsx';
+import Login from './pages/Login.tsx';
+import Register from './pages/Register.tsx';
+import BookingConfirmation from "./pages/BookingDetails.tsx";
+import MyListings from './pages/Host/MyListings.tsx';
 import ListingsManagement from './pages/Host/HostSpace.tsx';
-import AddListing from './pages/Host/AddListing/AddListing.tsx';
-import VerifyIdentity from './pages/VerifyIdentity/VerifyIdentity.tsx';
-import EditListing from './pages/Host/EditListing/EditListing.tsx';
-import BookingsCalendar from './pages/Host/BookingsCalendar/BookingsCalendar.tsx';
-
+import AddListing from './pages/Host/AddListing.tsx';
+import VerifyIdentity from './pages/VerifyIdentity.tsx';
+import EditListing from './pages/Host/EditListing.tsx';
+import BookingsCalendar from './pages/Host/BookingsCalendar.tsx';
+import Profile from "./pages/Profile.tsx"
 
 export const routes = [
   {
@@ -76,6 +76,10 @@ export const routes = [
       }
 
     ]
+  },
+  {
+    path: 'account', // Added account route
+    element: <Profile />
   },
   {
     path: "/login",

@@ -1,4 +1,4 @@
-import type { Booking } from "../types/booking";
+import type { Booking } from "../types/Reservation";
 
 export function getBookingsCountByDay(bookings: Booking[]) {
     const map: Record<string, number> = {};

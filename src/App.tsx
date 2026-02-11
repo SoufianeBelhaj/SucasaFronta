@@ -1,25 +1,25 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
-import Footer from "./components/Footer/Footer.tsx";
-import Navbar from "./components/Navbar/Navbar.tsx";
+import Footer from "./components/Footer.tsx";
+import Navbar from "./components/Navbar.tsx";
 import useAuth from "./auth/useAuth.ts";
+import { useLogout } from "./auth/useLogout.ts";
 import "./App.css"
 import { BriefcaseIcon, IdCard, LogOutIcon, UserIcon } from "lucide-react";
-import type { DropDownItem } from "./components/DropDownMenu/DropDownMenu.tsx";
+import type { DropDownItem } from "./components/DropDownMenu.tsx";
 
 
-// Renders errors or successfull transactions on the screen.
-
+// Renders errors or successful transactions on the screen.
 function Message({ content }) {
-
     return <p>{content}</p>;
-
 }
-
 
 
 function App() {
     const { user } = useAuth() ?? { user: undefined };
+    const navigate = useNavigate();
+    const logoutMutation = useLogout();
+
     const initialOptions = {
         "client-id": "test",
         "enable-funding": "venmo",
@@ -32,9 +32,19 @@ function App() {
     };
 
     const signout = () => {
-        console.log("signout");
+        logoutMutation.mutate(undefined, {
+            onSuccess: () => {
+                console.log("User logged out successfully");
+                navigate("/login");
+            },
+            onError: (error) => {
+                console.error("Logout error:", error);
+                // Still redirect to login even if backend fails
+                navigate("/login");
+            }
+        });
     }
-    
+
     const items: DropDownItem[] = [
         {
             id: 1,
@@ -53,7 +63,7 @@ function App() {
     if (!user?.isVerified)
         items.push({
             id: items.length + 1,
-            content: 'Verifier votre identité',
+            content: 'Vérifier votre identité',
             link: '/verify-identity',
             isImportant: true,
             icon: <span className="dropdown-icon"><IdCard size={18} strokeWidth={1.25} /></span>
@@ -63,8 +73,7 @@ function App() {
         {
             id: items.length + 1,
             isSeparator: true
-        }
-        ,
+        },
         {
             id: items.length + 1,
             content: 'Déconnecter',

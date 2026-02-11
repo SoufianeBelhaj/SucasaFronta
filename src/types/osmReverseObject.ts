@@ -13,16 +13,16 @@ export interface OSMReverseObject {
     display_name: string;
     name: string;
     address: {
-        city: string;
-        town: string;
-        house_number: string;
-        road: string
-        village: string;
-        state_district: string;
-        state: string;
-        postcode: string;
-        country: string;
-        country_code: string;
-    },
+        city?: string;
+        town?: string;
+        house_number?: string;
+        road?: string;
+        village?: string;
+        state_district?: string;
+        state?: string;
+        postcode?: string;
+        country?: string;
+        country_code?: string;
+    };
     boundingbox: string[];
 }

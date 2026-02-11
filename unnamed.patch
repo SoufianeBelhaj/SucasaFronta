@@ -1,0 +1,21 @@
+Index: src/pages/Host/AddListing.tsx
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/pages/Host/AddListing.tsx b/src/pages/Host/AddListing.tsx
+--- a/src/pages/Host/AddListing.tsx
++++ b/src/pages/Host/AddListing.tsx	(date 1770305146091)
+@@ -293,11 +293,7 @@
+     const handleBack = () => setCurrentStep(s => Math.max(s - 1, 0));
+ 
+ 
+-    const TYPES = [
+-        { id: 1, value: "Solo" },      // Maps to SOLO
+-        { id: 2, value: "Colocation" }, // Maps to COLOC
+-        { id: 3, value: "Famille" },   // Maps to FAMILLE
+-    ];
++
+ 
+     const handleTypeSelect = (id: number) => {
+         setFormData(prev => ({ ...prev, propertyType: id }));

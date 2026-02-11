@@ -1,8 +1,8 @@
-import { amenitiesService } from "../api/amenitiesService";
+import { AmenityService } from "../api/AmenityService";
 
 export const amenitiesQuery = () => ({
     queryKey: ['amenities'] as const,
     queryFn: async () => {
-        return amenitiesService.getAmenities();
+        return AmenityService.getAmenities();
     }
 });
