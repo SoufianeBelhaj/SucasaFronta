@@ -1,20 +1,16 @@
 import { Outlet, useMatch, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Calendar, House } from "lucide-react";
-
-import { userListingsInfoQuery } from "../../queries/userListingsInfoQuery";
-import type { User } from "../../types/user";
+import { UtilisateurLogementInfoQuery } from "../../queries/UtilisateurLogementInfoQuery";
+import type { Utilisateur } from "../../types/Utilisateur";
 import useAuth from "../../auth/useAuth";
-
-import styles from "./hostSpace.module.css";
+import styles from "./styles/hostSpace.module.css";
 
 const HostSpace = () => {
-    const { user } = useAuth() as { user: User };
-
+    const { user } = useAuth() as { user: Utilisateur };
     const isIndex = useMatch("/host");
     const isListings = useMatch("/host/listings");
     const isCalendar = useMatch("/host/calendar");
-
     const navigate = useNavigate();
 
     const activeTab =
@@ -24,16 +20,23 @@ const HostSpace = () => {
                 ? "calendar"
                 : null;
 
-    const { data: listings, isLoading } = useQuery({
-        ...userListingsInfoQuery(user?.id),
+    const { data: listings, isLoading, error } = useQuery({
+        ...UtilisateurLogementInfoQuery(user?.idUtilisateur ?? 0),
         enabled: !!user,
     });
+
+    console.log("HostSpace - User:", user);
+    console.log("HostSpace - Listings:", listings);
+    console.log("HostSpace - IsLoading:", isLoading);
+    console.log("HostSpace - Error:", error);
 
     const handleTabChange = (tab: string) => {
         navigate(tab);
     };
 
     if (isLoading) return <p>Chargement...</p>;
+
+    if (error) return <p>Erreur: {error.message}</p>;
 
     return (
         <div className={styles.hostSpaceContainer}>
@@ -46,7 +49,6 @@ const HostSpace = () => {
                     <House />
                     Mes Annonces
                 </button>
-
                 <button
                     className={`${styles.tab} ${activeTab === "calendar" ? styles.tabActive : ""}`}
                     onClick={() => handleTabChange("calendar")}
